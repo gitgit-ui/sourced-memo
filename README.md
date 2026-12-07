@@ -20,7 +20,8 @@ node memo.mjs SOL
 node memo.mjs JUP --json
 node memo.mjs 5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump --mode fixture
 
-# Web UI — single page: input box → memo
+# Web UI — single page: input box → memo. The verdict comes first (big OK / WATCH / RISK
+# plus one plain sentence), then the key numbers, then the 7 sections with their evidence.
 node server.mjs             # serves http://localhost:3000
 # or: PORT=8080 node server.mjs
 ```
