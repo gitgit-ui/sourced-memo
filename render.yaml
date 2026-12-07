@@ -1,0 +1,13 @@
+# Render Blueprint — one-click deploy for the live demo.
+# The API key is NOT in this file: Render asks for COINGECKO_API_KEY
+# (sync: false) at deploy time. Paste the hackathon Analyst key there.
+services:
+  - type: web
+    name: sourced-memo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
