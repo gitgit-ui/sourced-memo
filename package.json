@@ -1,0 +1,1 @@
+{"description":"Token due-diligence agent: a sourced memo for any Solana token, built on Coingecko data. Long Tail hackathon — AI Agents with Coingecko Data.","engines":{"node":">=20"},"license":"MIT","name":"sourced-memo","scripts":{"fixtures":"node scripts/record-fixtures.mjs","memo":"node memo.mjs","start":"node server.mjs"},"type":"module","version":"1.0.0"}
