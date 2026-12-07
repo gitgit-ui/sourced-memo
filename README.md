@@ -31,7 +31,13 @@ Try these three inputs — one big-cap, one mid-cap, one low-cap Solana token:
 |---|---|
 | `SOL` | Large-cap ($36B): live price, SOL/USDC pools, renounced authorities |
 | `JUP` | Mid-cap ($705M): Jupiter Exchange, live pools, FDV 2.1x market cap |
-| `5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump` | Low-cap FEPE (~$17K FDV): thin liquidity, -91% 24h, honest "4 days of history" chart |
+| `5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump` | Low-cap FEPE (~$18K FDV): thin liquidity, -90% 24h, honest "4 days of history" chart |
+
+## Screenshots
+
+![Sourced Memo — SOL](screenshots/memo-sol.png)
+![Sourced Memo — JUP](screenshots/memo-jup.png)
+![Sourced Memo — FEPE](screenshots/memo-fepe.png)
 
 ## What the memo contains
 
@@ -70,13 +76,12 @@ Coingecko is the core data source. Endpoints used. **Host selection:** with a ke
 
 | Endpoint | Feeds |
 |---|---|
-| `GET /ping` | Health check (`/api/health`) |
+| `GET /ping` | Client method for a live Coingecko check. `/api/health` does not call it — it returns ok + hasKey with no live check. |
 | `GET /search?query=` | Resolves a ticker to a Coingecko coin id — by lowest `market_cap_rank`, never by guessing ids (e.g. `jupiter` is an unrelated token; Jupiter Exchange is `jupiter-exchange-solana`) |
-| `GET /coins/markets?ids=&vs_currency=usd&price_change_percentage=7d,30d` | Price snapshot (price, changes, market cap, FDV, volume, supply, ATH) |
+| `GET /coins/markets?ids=&vs_currency=usd&price_change_percentage=24h,7d,30d` | Price snapshot (price, changes, market cap, FDV, volume, supply, ATH) |
 | `GET /coins/{id}/market_chart?days=30&interval=daily` | 30-day price history |
 | `GET /coins/markets?category=solana-ecosystem&per_page=60` | Comparables (nearest by market cap) |
 | `GET /coins/{id}` | Links a Solana address to its Coingecko id via `platforms.solana` |
-| `GET /onchain/networks/solana/tokens/{address}` | Token data for unlisted (address-only) tokens — **key required** |
 | `GET /onchain/networks/solana/tokens/{address}/pools` | Top pools for a token — **key required** |
 | `GET /onchain/networks/solana/tokens/{address}/top_holders` | Live holder concentration — **key required** |
 
