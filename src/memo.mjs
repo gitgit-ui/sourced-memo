@@ -107,7 +107,15 @@ function normalizeTopHolders(json) {
 async function resolveInput(input, clients) {
   const q = String(input).trim();
   if (isSolanaAddress(q)) {
-    const gt = await clients.gt.token(q);
+    // A bad address must fail with a clean "not found", never with the raw
+    // API URL from the fetch error (GeckoTerminal answers 404 for it).
+    let gt;
+    try {
+      gt = await clients.gt.token(q);
+    } catch (e) {
+      if (e.status === 404) throw new Error(`Token not found for address ${q}`);
+      throw e;
+    }
     const attr = gt?.data?.attributes;
     if (!attr) throw new Error(`Token not found for address ${q}`);
     const resolved = {
@@ -227,10 +235,35 @@ const NOT_COMPARABLE = new Set([
   'USDC', 'USDT', 'USDS', 'DAI', 'FDUSD', 'TUSD', 'USDE', 'USD1', 'USDP',
   'GUSD', 'PYUSD', 'EURC', 'USDD', 'FRAX', 'LUSD', 'MIM', 'USDY', 'USTB',
   'JAAA', 'BUIDL', 'OUSG', 'BENJI', 'TBILL', 'USTB',
+  // More pegged dollars that slip past the name check.
+  'USDG', 'USD0', 'USDB', 'SUSD', 'OUSD', 'USDN', 'XUSD', 'MUSD', 'DOLA',
+  'EUSD', 'GHO',
 ]);
 // Same idea by name — catches pegged/yield wrappers whose symbol is not
-// on the list (e.g. syrupUSDC, tokenized treasury funds).
-const NOT_COMPARABLE_NAME = /USDC|USDT|US DOLLAR|TREASURY|FUND|T-BILL|TBILL|STABLECOIN/i;
+// on the list (e.g. syrupUSDC, tokenized treasury funds). DOLLAR catches
+// "Global Dollar" (USDG); GOLD catches gold-backed tokens (PAXG, XAUt).
+const NOT_COMPARABLE_NAME = /USDC|USDT|US DOLLAR|\bDOLLAR\b|\bGOLD\b|TREASURY|FUND|T-BILL|TBILL|STABLECOIN/i;
+
+// Wrapped tokens track another asset 1:1 — they are not comparable assets
+// (WSOL, WBTC, CBBTC, ...). Junk-named rows (e.g. "TEST") are not real tokens.
+const WRAPPED_SYMBOLS = new Set([
+  'WSOL', 'WBTC', 'WETH', 'WBCH', 'CBBTC', 'CBETH', 'WSTETH', 'WBNB',
+  'WMATIC', 'WAVAX', 'WFTM', 'WLTC', 'WDOGE', 'WBTT', 'WTRX', 'WNEAR',
+]);
+const WRAPPED_NAME = /\bWRAPPED\b/i;
+const JUNK_SYMBOL = /^TEST$/i;
+
+/** One comparability rule for both sources (category markets + trending pools). */
+function isComparableAsset(symbol, name) {
+  const sym = (symbol || '').toUpperCase();
+  return (
+    !NOT_COMPARABLE.has(sym) &&
+    !WRAPPED_SYMBOLS.has(sym) &&
+    !JUNK_SYMBOL.test(sym) &&
+    !NOT_COMPARABLE_NAME.test(name || '') &&
+    !WRAPPED_NAME.test(name || '')
+  );
+}
 
 async function fetchComparables(resolved, clients, snapshot) {
   if (resolved.coingeckoId) {
@@ -242,8 +275,7 @@ async function fetchComparables(resolved, clients, snapshot) {
         r.id !== resolved.coingeckoId &&
         r.market_cap &&
         (r.total_volume || 0) >= 100000 && // skip dead / untraded rows
-        !NOT_COMPARABLE.has((r.symbol || '').toUpperCase()) &&
-        !NOT_COMPARABLE_NAME.test(r.name || ''),
+        isComparableAsset(r.symbol, r.name),
     );
     others.sort((a, b) => {
       const da = target ? Math.abs(Math.log(a.market_cap / target)) : 0;
@@ -277,7 +309,7 @@ async function fetchComparables(resolved, clients, snapshot) {
         volume24h: a.volume_usd?.h24 != null ? Number(a.volume_usd.h24) : null,
       };
     })
-    .filter((c) => c.symbol && c.symbol !== resolved.symbol && c.fdvUsd);
+    .filter((c) => c.symbol && c.symbol !== resolved.symbol && c.fdvUsd && isComparableAsset(c.symbol, c.name));
   cands.sort((a, b) => {
     const da = targetFdv ? Math.abs(Math.log(a.fdvUsd / targetFdv)) : 0;
     const db = targetFdv ? Math.abs(Math.log(b.fdvUsd / targetFdv)) : 0;
@@ -472,6 +504,7 @@ export async function buildMemo(input, { mode = 'auto', clients = null } = {}) {
 }
 
 function memoFromFixture(input, fx) {
+  const recordedDate = (fx.recordedAt || '').slice(0, 10) || 'unknown date';
   const memo = {
     input: String(input),
     resolved: fx.resolved,
@@ -487,7 +520,7 @@ function memoFromFixture(input, fx) {
     },
     findings: [],
     verdict: '',
-    sourcesUsed: ['Fixture data (recorded live snapshot, ' + fx.recordedAt + ')'],
+    sourcesUsed: [`Coingecko API data recorded ${recordedDate} (fixture)`],
   };
   memo.findings = buildFindings(memo);
   memo.verdict = buildVerdict(memo, memo.findings);
