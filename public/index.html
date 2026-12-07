@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourced Memo — Token Due Diligence</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1a1a1a; line-height: 1.5; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  header.top { margin-bottom: 20px; }
+  header.top h1 { font-size: 26px; margin: 0 0 4px; }
+  header.top p { margin: 0; color: #555; }
+  .modebar { margin-top: 10px; font-size: 13px; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.demo { background: #fef3c7; color: #92400e; }
+  .pill.live { background: #dcfce7; color: #166534; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 8px; }
+  input[type=text] { flex: 1; min-width: 220px; padding: 12px 14px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+  select { padding: 12px 8px; font-size: 14px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+  button { padding: 12px 20px; font-size: 15px; font-weight: 600; border: 0; border-radius: 8px; background: #111827; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .chips button { background: #fff; color: #111827; border: 1px solid #ccc; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+  #result { min-height: 80px; }
+  .loading, .error { padding: 18px; border-radius: 8px; background: #fff; border: 1px solid #e5e7eb; }
+  .error { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .memo header h1 { font-size: 22px; margin: 0 0 4px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; }
+  .card.verdict { border-color: #111827; background: #111827; color: #f9fafb; }
+  .card.verdict h2 { color: #f9fafb; }
+  .card.verdict p { color: #e5e7eb; }
+  .card.verdict ul { color: #d1d5db; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
+  .badge.live { background: #dcfce7; color: #166534; }
+  .badge.fixture { background: #fef3c7; color: #92400e; }
+  .badge.unavail { background: #fee2e2; color: #991b1b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 18px; }
+  .kv span { display: block; font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .04em; }
+  .kv b { font-size: 16px; }
+  .kv b.good { color: #15803d; }
+  .kv b.bad { color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #eee; }
+  th.num, td.num { text-align: right; }
+  th { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .04em; }
+  .muted { color: #666; font-size: 13px; }
+  .warn { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li.risk { color: #991b1b; }
+  li.watch { color: #92400e; }
+  li.ok { color: #166534; }
+  .card.verdict li.risk { color: #fca5a5; }
+  .card.verdict li.watch { color: #fcd34d; }
+  .card.verdict li.ok { color: #86efac; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+  .card.verdict code { background: #374151; }
+  #jsonBox { display: none; margin-top: 12px; }
+  #jsonBox pre { background: #111827; color: #e5e7eb; padding: 14px; border-radius: 8px; overflow: auto; font-size: 12px; max-height: 420px; }
+  .tools { margin-top: 12px; }
+  .tools button { background: #fff; color: #111827; border: 1px solid #ccc; padding: 8px 14px; font-size: 13px; }
+  footer { margin-top: 28px; color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Sourced Memo</h1>
+    <p>Token due diligence where every number is traceable to its source. Built on Coingecko data, with Solana onchain checks.</p>
+    <div class="modebar"><span id="health" class="pill demo">checking…</span> <span id="healthNote" class="muted"></span></div>
+  </header>
+
+  <form id="form">
+    <input id="input" type="text" placeholder="Ticker or Solana address — e.g. SOL, JUP, or a token address" autocomplete="off" spellcheck="false">
+    <select id="mode" title="Data mode">
+      <option value="auto" selected>auto (live, demo fallback)</option>
+      <option value="live">live only</option>
+      <option value="fixture">demo data only</option>
+    </select>
+    <button id="go" type="submit">Run due diligence</button>
+  </form>
+  <div class="chips">
+    <span class="muted">Try:</span>
+    <button type="button" data-run="SOL">SOL</button>
+    <button type="button" data-run="JUP">JUP</button>
+    <button type="button" data-run="RAY">RAY</button>
+    <button type="button" data-run="5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump">FEPE (low-cap)</button>
+  </div>
+
+  <div id="result"><p class="muted">Enter a token ticker or a Solana token address above. The memo covers price, 30-day history, liquidity, holders, security flags, comparables and a grounded verdict.</p></div>
+  <div class="tools" id="tools" style="display:none">
+    <button id="toggleJson" type="button">View raw JSON</button>
+  </div>
+  <div id="jsonBox"><pre id="jsonPre"></pre></div>
+
+  <footer>
+    Data: Coingecko API (prices, markets, charts, comparables) · GeckoTerminal, Coingecko's onchain API (Solana pools) · Solana RPC (mint authority, read-only). No trading, no wallet, no transactions. Every number is labelled with its source; missing data is stated, never invented. Not financial advice.
+  </footer>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const resultEl = $('#result');
+const toolsEl = $('#tools');
+const jsonBox = $('#jsonBox');
+const jsonPre = $('#jsonPre');
+let lastInput = '', lastMode = 'auto';
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/api/health');
+    const h = await r.json();
+    const el = $('#health');
+    if (h.hasKey) {
+      el.className = 'pill live';
+      el.textContent = 'LIVE — API key set';
+      $('#healthNote').textContent = 'Onchain holders and pools come live from the Coingecko API.';
+    } else {
+      el.className = 'pill demo';
+      el.textContent = 'DEMO MODE — no API key';
+      $('#healthNote').textContent = 'Prices and pools are live; holder data uses recorded demo data. Set COINGECKO_API_KEY for full live mode (see README).';
+    }
+  } catch {
+    $('#health').textContent = 'health check failed';
+  }
+}
+
+async function run(input, mode) {
+  lastInput = input; lastMode = mode;
+  resultEl.innerHTML = '<div class="loading">Running due diligence… fetching price, pools, holders and mint data.</div>';
+  toolsEl.style.display = 'none';
+  jsonBox.style.display = 'none';
+  try {
+    const r = await fetch(`/api/memo?input=${encodeURIComponent(input)}&mode=${encodeURIComponent(mode)}&format=html`);
+    if (!r.ok) {
+      const e = await r.json().catch(() => ({}));
+      throw new Error(e.error || `HTTP ${r.status}`);
+    }
+    resultEl.innerHTML = await r.text();
+    toolsEl.style.display = 'block';
+  } catch (e) {
+    resultEl.innerHTML = `<div class="error"><b>Could not build the memo.</b><br>${e.message}</div>`;
+  }
+}
+
+$('#form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const input = $('#input').value.trim();
+  if (input) run(input, $('#mode').value);
+});
+document.querySelectorAll('[data-run]').forEach((b) => {
+  b.addEventListener('click', () => {
+    $('#input').value = b.getAttribute('data-run');
+    run(b.getAttribute('data-run'), $('#mode').value);
+  });
+});
+$('#toggleJson').addEventListener('click', async () => {
+  if (jsonBox.style.display === 'block') { jsonBox.style.display = 'none'; return; }
+  jsonPre.textContent = 'loading…';
+  jsonBox.style.display = 'block';
+  try {
+    const r = await fetch(`/api/memo?input=${encodeURIComponent(lastInput)}&mode=${encodeURIComponent(lastMode)}`);
+    jsonPre.textContent = JSON.stringify(await r.json(), null, 2);
+  } catch (e) {
+    jsonPre.textContent = 'Error: ' + e.message;
+  }
+});
+
+checkHealth();
+const params = new URLSearchParams(location.search);
+const preset = params.get('input');
+if (preset) {
+  $('#input').value = preset;
+  const m = params.get('mode') || 'auto';
+  $('#mode').value = m;
+  run(preset, m);
+}
+</script>
+</body>
+</html>
