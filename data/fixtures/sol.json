@@ -1,0 +1,304 @@
+{
+  "key": "sol",
+  "aliases": [
+    "SOL",
+    "solana",
+    "So11111111111111111111111111111111111111112"
+  ],
+  "recordedAt": "2026-12-07T02:29:47.236Z",
+  "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
+  "resolved": {
+    "name": "Solana",
+    "symbol": "SOL",
+    "address": "So11111111111111111111111111111111111111112",
+    "coingeckoId": "solana"
+  },
+  "snapshot": {
+    "name": "Solana",
+    "symbol": "SOL",
+    "priceUsd": 61.69,
+    "change24h": 4.47501,
+    "change7d": -14.6076,
+    "change30d": -32.3752,
+    "marketCapUsd": 36630535220,
+    "fdvUsd": 39411334946,
+    "volume24h": 4361198550,
+    "circulatingSupply": 593756599.9728172,
+    "totalSupply": 638831513.0342119,
+    "marketCapRank": 7,
+    "athUsd": 293.31,
+    "athChangePct": -78.96679,
+    "lastUpdated": "2026-12-07T02:27:53.000Z"
+  },
+  "chart": {
+    "points": [
+      [
+        1794096000000,
+        89.70181157825633
+      ],
+      [
+        1794182400000,
+        86.41327548972107
+      ],
+      [
+        1794268800000,
+        86.60389333544822
+      ],
+      [
+        1794355200000,
+        83.2723261776519
+      ],
+      [
+        1794441600000,
+        83.24287362653438
+      ],
+      [
+        1794528000000,
+        81.63905511698457
+      ],
+      [
+        1794614400000,
+        78.25655860058717
+      ],
+      [
+        1794700800000,
+        70.24057797556038
+      ],
+      [
+        1794787200000,
+        72.70941478301755
+      ],
+      [
+        1794873600000,
+        71.51878579091799
+      ],
+      [
+        1794960000000,
+        75.12456930553904
+      ],
+      [
+        1795046400000,
+        73.55720706519735
+      ],
+      [
+        1795132800000,
+        73.06839267860859
+      ],
+      [
+        1795219200000,
+        68.75713504015319
+      ],
+      [
+        1795305600000,
+        70.20337421112539
+      ],
+      [
+        1795392000000,
+        70.60673387206066
+      ],
+      [
+        1795478400000,
+        71.99434285082933
+      ],
+      [
+        1795564800000,
+        69.61670486990322
+      ],
+      [
+        1795651200000,
+        70.38040686158284
+      ],
+      [
+        1795737600000,
+        70.97082222170864
+      ],
+      [
+        1795824000000,
+        71.58541248249719
+      ],
+      [
+        1795910400000,
+        70.45836821316516
+      ],
+      [
+        1795996800000,
+        71.32402768537537
+      ],
+      [
+        1796083200000,
+        72.47616947817869
+      ],
+      [
+        1796169600000,
+        72.41233049724302
+      ],
+      [
+        1796256000000,
+        70.45647147376495
+      ],
+      [
+        1796342400000,
+        68.79287123891247
+      ],
+      [
+        1796428800000,
+        57.53910039670265
+      ],
+      [
+        1796515200000,
+        56.5745236876818
+      ],
+      [
+        1796601600000,
+        61.148896471788454
+      ],
+      [
+        1796610480000,
+        61.62775754417836
+      ]
+    ],
+    "label": "30-day daily closes (Coingecko)"
+  },
+  "liquidity": {
+    "pools": [
+      {
+        "name": "SOL / USDC",
+        "dex": "orca",
+        "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "priceUsd": 61.7419199151,
+        "liquidityUsd": 14422445.4884,
+        "volume24h": 61477237.9197785,
+        "change24h": 4.42,
+        "txns24h": 83915,
+        "fdvUsd": 847750029.587927
+      },
+      {
+        "name": "SOL / USDC",
+        "dex": "raydium-clmm",
+        "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+        "priceUsd": 61.7390011262,
+        "liquidityUsd": 4955898.7455,
+        "volume24h": 19777937.9750096,
+        "change24h": 4.42,
+        "txns24h": 66475,
+        "fdvUsd": 847709953.034108
+      },
+      {
+        "name": "SOL / USDC",
+        "dex": "meteora",
+        "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+        "priceUsd": 61.8044424298,
+        "liquidityUsd": 3564642.4003,
+        "volume24h": 20612898.0763537,
+        "change24h": 4.23,
+        "txns24h": 19419,
+        "fdvUsd": 848608497.607057
+      }
+    ],
+    "totalLiquidityUsd": 22942986.6342
+  },
+  "holders": {
+    "top": [
+      {
+        "address": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+        "amount": 4204933.995112787,
+        "sharePct": 30.6221,
+        "label": "LP"
+      },
+      {
+        "address": "AVzP2GeRmqGphJsMxWoqjpUifPpCret7LqWhD8NWQK49",
+        "amount": 1281663.336451689,
+        "sharePct": 9.3336,
+        "label": null
+      },
+      {
+        "address": "GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL",
+        "amount": 503427.970006064,
+        "sharePct": 3.6662,
+        "label": null
+      },
+      {
+        "address": "GugU1tP7doLeTw9hQP51xRJyS8Da1fWxuiy2rVrnMD2m",
+        "amount": 465223.69846763,
+        "sharePct": 3.388,
+        "label": null
+      },
+      {
+        "address": "9DrvZvyWh1HuAoZxvYWMvkf2XCzryCpGgHqrMjyDWpmo",
+        "amount": 403020.353440689,
+        "sharePct": 2.935,
+        "label": null
+      },
+      {
+        "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+        "amount": 335568.59917457,
+        "sharePct": 2.4437,
+        "label": null
+      },
+      {
+        "address": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+        "amount": 280978.075174424,
+        "sharePct": 2.0462,
+        "label": null
+      },
+      {
+        "address": "8qbsG9r3iHAVe5bJWaLqfhEYV3PZi3zqyJBdcgKTndTe",
+        "amount": 275067.578269203,
+        "sharePct": 2.0032,
+        "label": null
+      },
+      {
+        "address": "FERjPVNEa7Udq8CEv68h6tPL46Tq7ieE49HrE2wea3XT",
+        "amount": 243817.566640384,
+        "sharePct": 1.7756,
+        "label": null
+      },
+      {
+        "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "amount": 190286.931684219,
+        "sharePct": 1.3857,
+        "label": "LP"
+      }
+    ],
+    "top10SharePct": 59.5993,
+    "sample": false
+  },
+  "security": {
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "supply": null,
+    "decimals": 9
+  },
+  "comparables": [
+    {
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "priceUsd": 7.63,
+      "marketCapUsd": 5849563940,
+      "capKind": "mcap",
+      "change24h": 3.40171,
+      "change7d": -17.0765,
+      "volume24h": 262610902
+    },
+    {
+      "symbol": "WBTC",
+      "name": "Wrapped Bitcoin",
+      "priceUsd": 47003,
+      "marketCapUsd": 5522013615,
+      "capKind": "mcap",
+      "change24h": 7.90814,
+      "change7d": -22.7315,
+      "volume24h": 324843431
+    },
+    {
+      "symbol": "CBBTC",
+      "name": "Coinbase Wrapped BTC",
+      "priceUsd": 47000,
+      "marketCapUsd": 5014014748,
+      "capKind": "mcap",
+      "change24h": 7.51548,
+      "change7d": -22.65,
+      "volume24h": 549603485
+    }
+  ]
+}
