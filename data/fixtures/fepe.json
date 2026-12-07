@@ -4,7 +4,7 @@
     "FEPE",
     "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump"
   ],
-  "recordedAt": "2026-12-07T02:30:08.037Z",
+  "recordedAt": "2026-12-07T03:25:30.245Z",
   "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
   "resolved": {
     "name": "Pump Quantum Fepe",
@@ -15,13 +15,13 @@
   "snapshot": {
     "name": "Pump Quantum Fepe",
     "symbol": "FEPE",
-    "priceUsd": 0.0000175913402,
-    "change24h": -91.3,
+    "priceUsd": 0.0000180659082,
+    "change24h": -89.68,
     "change7d": null,
     "change30d": null,
     "marketCapUsd": null,
-    "fdvUsd": 17591.3402020755,
-    "volume24h": 190833.046290622,
+    "fdvUsd": 18065.9081970766,
+    "volume24h": 184886.953527716,
     "circulatingSupply": null,
     "totalSupply": 1000000000,
     "marketCapRank": null,
@@ -45,7 +45,7 @@
       ],
       [
         1796601600000,
-        0.000017591340202075537
+        0.000018065908197076613
       ]
     ],
     "label": "Daily closes, top pool (GeckoTerminal) — 4 days of history"
@@ -56,12 +56,12 @@
         "name": "FEPE / SOL",
         "dex": "pumpswap",
         "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
-        "priceUsd": 0.00001759740029,
-        "liquidityUsd": 8222.4645,
-        "volume24h": 190833.046290622,
-        "change24h": -91.3,
-        "txns24h": 4736,
-        "fdvUsd": 17597.40029
+        "priceUsd": 0.0000180659082,
+        "liquidityUsd": 8280.9574,
+        "volume24h": 184886.953527716,
+        "change24h": -89.68,
+        "txns24h": 4621,
+        "fdvUsd": 18065.9082
       },
       {
         "name": "FEPE / SOL",
@@ -75,7 +75,7 @@
         "fdvUsd": 25785.77524
       }
     ],
-    "totalLiquidityUsd": 8222.4645
+    "totalLiquidityUsd": 8280.9574
   },
   "holders": {
     "top": [
@@ -153,29 +153,29 @@
     {
       "symbol": "Pinu",
       "name": "Pinu / SOL",
-      "priceUsd": 0.000012923551579286406,
-      "marketCapUsd": 12901.7217900674,
+      "priceUsd": 0.00001237051443065264,
+      "marketCapUsd": 12347.328327101,
       "capKind": "fdv",
-      "change24h": -47.529,
-      "volume24h": 1470992.19405828
+      "change24h": -49.784,
+      "volume24h": 1471804.0547283
     },
     {
       "symbol": "HKR",
       "name": "HKR / SOL",
-      "priceUsd": 0.00009303316871980638,
-      "marketCapUsd": 71324.6359118777,
+      "priceUsd": 0.00008631637925695698,
+      "marketCapUsd": 68281.1269742694,
       "capKind": "fdv",
-      "change24h": -31.113,
-      "volume24h": 546532.579357001
+      "change24h": 31.249,
+      "volume24h": 487105.808871363
     },
     {
-      "symbol": "TEST",
-      "name": "TEST / SOL",
-      "priceUsd": 0.00007611203171460268,
-      "marketCapUsd": 74055.2805355188,
+      "symbol": "Jesus",
+      "name": "Jesus / SOL",
+      "priceUsd": 0.00011829117696693127,
+      "marketCapUsd": 118438.8017,
       "capKind": "fdv",
-      "change24h": 214.016,
-      "volume24h": 1019317.999862
+      "change24h": -59.416,
+      "volume24h": 364584.664415857
     }
   ]
 }
