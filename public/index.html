@@ -139,9 +139,13 @@ async function run(input, mode) {
     resultEl.innerHTML = await r.text();
     toolsEl.style.display = 'block';
   } catch (e) {
-    resultEl.innerHTML = `<div class="error"><b>Could not build the memo.</b><br>${e.message}</div>`;
+    // Escape the message: it comes from the server and may contain a raw
+    // URL or markup (e.g. an API error), which must never be injected as HTML.
+    resultEl.innerHTML = `<div class="error"><b>Could not build the memo.</b><br>${esc(e.message)}</div>`;
   }
 }
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 $('#form').addEventListener('submit', (ev) => {
   ev.preventDefault();
