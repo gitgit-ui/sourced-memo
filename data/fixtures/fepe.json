@@ -1,0 +1,181 @@
+{
+  "key": "fepe",
+  "aliases": [
+    "FEPE",
+    "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump"
+  ],
+  "recordedAt": "2026-12-07T02:30:08.037Z",
+  "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
+  "resolved": {
+    "name": "Pump Quantum Fepe",
+    "symbol": "FEPE",
+    "address": "5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump",
+    "coingeckoId": null
+  },
+  "snapshot": {
+    "name": "Pump Quantum Fepe",
+    "symbol": "FEPE",
+    "priceUsd": 0.0000175913402,
+    "change24h": -91.3,
+    "change7d": null,
+    "change30d": null,
+    "marketCapUsd": null,
+    "fdvUsd": 17591.3402020755,
+    "volume24h": 190833.046290622,
+    "circulatingSupply": null,
+    "totalSupply": 1000000000,
+    "marketCapRank": null,
+    "athUsd": null,
+    "athChangePct": null,
+    "lastUpdated": null
+  },
+  "chart": {
+    "points": [
+      [
+        1796342400000,
+        0.00001571451695163672
+      ],
+      [
+        1796428800000,
+        0.00013872493487976416
+      ],
+      [
+        1796515200000,
+        0.000018233136632788315
+      ],
+      [
+        1796601600000,
+        0.000017591340202075537
+      ]
+    ],
+    "label": "Daily closes, top pool (GeckoTerminal) — 4 days of history"
+  },
+  "liquidity": {
+    "pools": [
+      {
+        "name": "FEPE / SOL",
+        "dex": "pumpswap",
+        "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
+        "priceUsd": 0.00001759740029,
+        "liquidityUsd": 8222.4645,
+        "volume24h": 190833.046290622,
+        "change24h": -91.3,
+        "txns24h": 4736,
+        "fdvUsd": 17597.40029
+      },
+      {
+        "name": "FEPE / SOL",
+        "dex": "pump-fun",
+        "address": "2byHy8qq4gvSNeYkC4KVsKX7PvWfL3PNJBE7gMJ82JHi",
+        "priceUsd": 0.00002578577524,
+        "liquidityUsd": 0,
+        "volume24h": 0,
+        "change24h": 0,
+        "txns24h": 0,
+        "fdvUsd": 25785.77524
+      }
+    ],
+    "totalLiquidityUsd": 8222.4645
+  },
+  "holders": {
+    "top": [
+      {
+        "address": "2kL8RRToQjbs1n4oWzELA7G359Fmq4ADiMBrnzA8v8vj",
+        "amount": 259540139.91027,
+        "sharePct": 25.954,
+        "label": "LP"
+      },
+      {
+        "address": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+        "amount": 34672853.630467,
+        "sharePct": 3.4673,
+        "label": null
+      },
+      {
+        "address": "HBT7fsj3QxtF56p7Rgxqdz5XtZbgmo9TtJBPhC1LwEvy",
+        "amount": 27101089.249038,
+        "sharePct": 2.7101,
+        "label": null
+      },
+      {
+        "address": "BM9CcyErJcu2mjrFvUsRRrD3snGeHDDVirJLvL6EjvMN",
+        "amount": 19369513.075586,
+        "sharePct": 1.937,
+        "label": null
+      },
+      {
+        "address": "52pskvWzKWtGz1nemHHbFLfGPiFrw6GWGm5BfRSD5CJ3",
+        "amount": 18017288.42526,
+        "sharePct": 1.8017,
+        "label": null
+      },
+      {
+        "address": "7X71Xw4guzji9fgGKVj51rPmQ23kADApjxgQWiQveUm",
+        "amount": 17763298.928269,
+        "sharePct": 1.7763,
+        "label": null
+      },
+      {
+        "address": "EyjaajvTyS2TEaqSmHpQfTCGmmrVa4wL6Zk4kHd2MRuz",
+        "amount": 11660677.334045,
+        "sharePct": 1.1661,
+        "label": null
+      },
+      {
+        "address": "FEWScwpkoWQwLyiavDWd3wJCZFb6Dx9EUZCqvZsK7sea",
+        "amount": 10811877.5515,
+        "sharePct": 1.0812,
+        "label": null
+      },
+      {
+        "address": "AMRRmW6h34XNq7GggLMuor5f4GFSX5e7QVnXckh5JJ7m",
+        "amount": 9834088.934577,
+        "sharePct": 0.9834,
+        "label": null
+      },
+      {
+        "address": "2RHoxfMtH3xXtDCUdUgK6LyYM7r8tASMfRQVzsakLy4K",
+        "amount": 9583465.499097,
+        "sharePct": 0.9583,
+        "label": null
+      }
+    ],
+    "top10SharePct": 41.8354,
+    "sample": false
+  },
+  "security": {
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "supply": 941550631.138905,
+    "decimals": 6
+  },
+  "comparables": [
+    {
+      "symbol": "Pinu",
+      "name": "Pinu / SOL",
+      "priceUsd": 0.000012923551579286406,
+      "marketCapUsd": 12901.7217900674,
+      "capKind": "fdv",
+      "change24h": -47.529,
+      "volume24h": 1470992.19405828
+    },
+    {
+      "symbol": "HKR",
+      "name": "HKR / SOL",
+      "priceUsd": 0.00009303316871980638,
+      "marketCapUsd": 71324.6359118777,
+      "capKind": "fdv",
+      "change24h": -31.113,
+      "volume24h": 546532.579357001
+    },
+    {
+      "symbol": "TEST",
+      "name": "TEST / SOL",
+      "priceUsd": 0.00007611203171460268,
+      "marketCapUsd": 74055.2805355188,
+      "capKind": "fdv",
+      "change24h": 214.016,
+      "volume24h": 1019317.999862
+    }
+  ]
+}
