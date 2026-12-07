@@ -1,0 +1,305 @@
+{
+  "key": "jup",
+  "aliases": [
+    "JUP",
+    "jupiter",
+    "jupiter-exchange-solana",
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+  ],
+  "recordedAt": "2026-12-07T02:30:06.624Z",
+  "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
+  "resolved": {
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "coingeckoId": "jupiter-exchange-solana"
+  },
+  "snapshot": {
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "priceUsd": 0.212054,
+    "change24h": 10.2361,
+    "change7d": -14.8791,
+    "change30d": -13.6138,
+    "marketCapUsd": 703919060,
+    "fdvUsd": 1455074775,
+    "volume24h": 52868048,
+    "circulatingSupply": 3319369204.37,
+    "totalSupply": 6861485465.19177,
+    "marketCapRank": 80,
+    "athUsd": 2,
+    "athChangePct": -89.39739,
+    "lastUpdated": "2026-12-07T02:28:56.000Z"
+  },
+  "chart": {
+    "points": [
+      [
+        1794096000000,
+        0.24302092007878523
+      ],
+      [
+        1794182400000,
+        0.23169646519027473
+      ],
+      [
+        1794268800000,
+        0.2525842925631272
+      ],
+      [
+        1794355200000,
+        0.25412888929511684
+      ],
+      [
+        1794441600000,
+        0.2551138787718589
+      ],
+      [
+        1794528000000,
+        0.26522388314456324
+      ],
+      [
+        1794614400000,
+        0.2649972451797413
+      ],
+      [
+        1794700800000,
+        0.24807587242807613
+      ],
+      [
+        1794787200000,
+        0.26655639271314907
+      ],
+      [
+        1794873600000,
+        0.24081074562814359
+      ],
+      [
+        1794960000000,
+        0.26251503851077024
+      ],
+      [
+        1795046400000,
+        0.2621903468025193
+      ],
+      [
+        1795132800000,
+        0.24984567026962817
+      ],
+      [
+        1795219200000,
+        0.22750434554048266
+      ],
+      [
+        1795305600000,
+        0.21779344611295717
+      ],
+      [
+        1795392000000,
+        0.2244697793667458
+      ],
+      [
+        1795478400000,
+        0.23710722035554233
+      ],
+      [
+        1795564800000,
+        0.22118893908048654
+      ],
+      [
+        1795651200000,
+        0.2260247358139014
+      ],
+      [
+        1795737600000,
+        0.23656339626653056
+      ],
+      [
+        1795824000000,
+        0.24846208779757634
+      ],
+      [
+        1795910400000,
+        0.23837220649149887
+      ],
+      [
+        1795996800000,
+        0.2497330505990772
+      ],
+      [
+        1796083200000,
+        0.2477973210679044
+      ],
+      [
+        1796169600000,
+        0.23877912317118752
+      ],
+      [
+        1796256000000,
+        0.22800887058621486
+      ],
+      [
+        1796342400000,
+        0.2373665178407715
+      ],
+      [
+        1796428800000,
+        0.19430044919624934
+      ],
+      [
+        1796515200000,
+        0.193105020445897
+      ],
+      [
+        1796601600000,
+        0.21128100085576643
+      ],
+      [
+        1796610500000,
+        0.2119666630660685
+      ]
+    ],
+    "label": "30-day daily closes (Coingecko)"
+  },
+  "liquidity": {
+    "pools": [
+      {
+        "name": "JUP / SOL",
+        "dex": "meteora",
+        "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+        "priceUsd": 0.2131299208,
+        "liquidityUsd": 1448762.0385,
+        "volume24h": 1820219.78420232,
+        "change24h": 10.12,
+        "txns24h": 2179,
+        "fdvUsd": 1462387835.17941
+      },
+      {
+        "name": "JUP / SOL",
+        "dex": "orca",
+        "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+        "priceUsd": 0.212407004,
+        "liquidityUsd": 427275.4067,
+        "volume24h": 2374841.10821352,
+        "change24h": 10.32,
+        "txns24h": 21465,
+        "fdvUsd": 1457427552.12671
+      },
+      {
+        "name": "JUP / USDC",
+        "dex": "zerofi",
+        "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+        "priceUsd": 0.2127664715,
+        "liquidityUsd": 67874.7142,
+        "volume24h": 959230.96522706,
+        "change24h": 10.03,
+        "txns24h": 8867,
+        "fdvUsd": 1459894033.12182
+      }
+    ],
+    "totalLiquidityUsd": 1943912.1594
+  },
+  "holders": {
+    "top": [
+      {
+        "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+        "amount": 1700000000.10888,
+        "sharePct": 24.776,
+        "label": null
+      },
+      {
+        "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+        "amount": 1682700001.58308,
+        "sharePct": 24.5238,
+        "label": null
+      },
+      {
+        "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+        "amount": 199779361.276322,
+        "sharePct": 2.9116,
+        "label": null
+      },
+      {
+        "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+        "amount": 173404950.752821,
+        "sharePct": 2.5272,
+        "label": null
+      },
+      {
+        "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+        "amount": 159890361,
+        "sharePct": 2.3303,
+        "label": null
+      },
+      {
+        "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+        "amount": 130282971.024728,
+        "sharePct": 1.8988,
+        "label": null
+      },
+      {
+        "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+        "amount": 126376933.041118,
+        "sharePct": 1.8418,
+        "label": null
+      },
+      {
+        "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+        "amount": 103869516.852063,
+        "sharePct": 1.5138,
+        "label": null
+      },
+      {
+        "address": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+        "amount": 94414767.978779,
+        "sharePct": 1.376,
+        "label": null
+      },
+      {
+        "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+        "amount": 67300002,
+        "sharePct": 0.9808,
+        "label": null
+      }
+    ],
+    "top10SharePct": 64.6801,
+    "sample": false
+  },
+  "security": {
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "supply": 6861485377.980806,
+    "decimals": 6
+  },
+  "comparables": [
+    {
+      "symbol": "JITOSOL",
+      "name": "Jito Staked SOL",
+      "priceUsd": 81.03,
+      "marketCapUsd": 617470012,
+      "capKind": "mcap",
+      "change24h": 4.5566,
+      "change7d": -14.6448,
+      "volume24h": 18004056
+    },
+    {
+      "symbol": "RENDER",
+      "name": "Render",
+      "priceUsd": 1.064,
+      "marketCapUsd": 592171037,
+      "capKind": "mcap",
+      "change24h": 5.02197,
+      "change7d": -18.6931,
+      "volume24h": 33968038
+    },
+    {
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "priceUsd": 0.00239709,
+      "marketCapUsd": 840537471,
+      "capKind": "mcap",
+      "change24h": 8.71372,
+      "change7d": -11.0903,
+      "volume24h": 83705201
+    }
+  ]
+}
