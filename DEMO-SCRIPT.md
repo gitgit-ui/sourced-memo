@@ -15,26 +15,30 @@ tagged DEMO DATA (say so on camera).
 ## 0:15–0:55 — Act 1: SOL, the big-cap (browser)
 
 - Scroll the memo slowly, top to bottom, pausing on each section header:
-  1. Snapshot: $61 price, market cap $36B, rank #7, 24h +4%.
-  2. Chart: 30-day closes, down 32% over the month.
-  3. Liquidity: SOL/USDC pools on Orca / Raydium / Meteora.
+  1. Snapshot: read the price, market cap and rank off the screen (about
+     $61.50, $36.5B, rank #7 when recorded) — a large-cap.
+  2. Chart: 30-day closes, down about 32% over the month (read the exact
+     figure off the screen).
+  3. Liquidity: SOL/USDC pools on Orca / Raydium / Meteora (about $22.7M
+     total when recorded).
   4. Holders: point at the DEMO DATA badge — "without a key, holders come
      from the recorded snapshot of real holder data; with the key they go
      live. Either way the memo labels where the numbers came from instead
      of inventing them."
   5. Security: mint and freeze authority renounced — read from the Solana
      mint account.
-  6. Comparables: LINK, WBTC, CBBTC side by side.
-  7. Verdict: read the verdict sentence aloud.
+  6. Comparables: LINK, AAVE, ENA side by side.
+  7. Verdict: read the verdict sentence aloud — it leads with the main
+     risk, top-10 holders at 59.6%.
 - Point at the LIVE / DEMO DATA badges: "every section is labelled with
   where its numbers came from."
 
 ## 0:55–1:35 — Act 2: JUP, the mid-cap (browser)
 
 - Clear the input, type `JUP`, Enter.
-- Highlight what changes vs SOL: mid-cap $705M, FDV 2.1x market cap (most
-  supply not circulating yet), JUP/SOL pools, the verdict's "worth watching"
-  line.
+- Highlight what changes vs SOL: mid-cap (about $705M when recorded), FDV
+  2.1x market cap (most supply not circulating yet), JUP/SOL pools, and the
+  verdict's "Main risks" line — top-10 holders at 64.7%.
 - Say: "same memo structure, different story — the data writes the verdict,
   not a template."
 
@@ -42,8 +46,9 @@ tagged DEMO DATA (say so on camera).
 
 - Type the FEPE address `5pw5jABqGauY2eM34yij1UxvX2r1HGtkqyWRuZF9pump`, Enter.
 - Show the honest gaps: market cap "n/a", chart "4 days of history" (the pool
-  is 3 days old), liquidity $7.8K, 24h -91%, verdict calls out thin liquidity
-  and 25x churn.
+  is 3 days old), liquidity around $8.3K (read it off the screen), 24h about
+  -90% (read it off the screen), verdict calls out thin liquidity and about
+  22x churn (read it off the screen).
 - Say: "this is the point — a low-cap token gets a memo that says what it
   doesn't know."
 
