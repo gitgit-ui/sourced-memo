@@ -3,6 +3,11 @@
 // Prints the sourced due-diligence memo as plain text (or JSON with --json).
 import { buildMemo, makeClients } from './src/memo.mjs';
 import { renderText } from './src/render.mjs';
+import { loadDotEnv } from './src/dotenv.mjs';
+
+// A `.env` in the repo root is read (shell env always wins); without it the
+// key may come from the environment. Must run before makeClients.
+await loadDotEnv();
 
 function usage() {
   console.log(`Sourced Memo — token due diligence (Coingecko data)
