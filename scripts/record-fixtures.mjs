@@ -12,6 +12,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMemo, makeClients } from '../src/memo.mjs';
 import { sleep } from '../src/util.mjs';
+import { loadDotEnv } from '../src/dotenv.mjs';
+
+// A `.env` in the repo root is read (shell env always wins); without it the
+// key may come from the environment. Must run before makeClients.
+await loadDotEnv();
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'data', 'fixtures');
@@ -62,6 +67,17 @@ for (const t of TOKENS) {
     if (!notLive.length) break;
     console.log(`  sections not live yet: ${notLive.join(', ')} — waiting 20s before retry`);
     if (attempt < 4) await sleep(20000);
+  }
+
+  // If any non-holder section never went live, FAIL LOUDLY instead of
+  // re-baking stale sections under a fresh recordedAt — a stale fixture
+  // presented as fresh would mislead the demo and the judges.
+  const notLive = needLive.filter((k) => memo.sections[k]?.source !== 'live');
+  if (notLive.length) {
+    throw new Error(
+      `Recording ${t.key} failed: sections never went live: ${notLive.join(', ')} — ` +
+      `not writing stale sections under a fresh timestamp.`,
+    );
   }
 
   // Holders: live first, previously recorded holders second. If neither
