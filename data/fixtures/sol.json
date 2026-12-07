@@ -5,7 +5,7 @@
     "solana",
     "So11111111111111111111111111111111111111112"
   ],
-  "recordedAt": "2026-12-07T02:29:47.236Z",
+  "recordedAt": "2026-12-07T03:24:58.402Z",
   "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
   "resolved": {
     "name": "Solana",
@@ -16,19 +16,19 @@
   "snapshot": {
     "name": "Solana",
     "symbol": "SOL",
-    "priceUsd": 61.69,
-    "change24h": 4.47501,
-    "change7d": -14.6076,
-    "change30d": -32.3752,
-    "marketCapUsd": 36630535220,
-    "fdvUsd": 39411334946,
-    "volume24h": 4361198550,
-    "circulatingSupply": 593756599.9728172,
-    "totalSupply": 638831513.0342119,
+    "priceUsd": 61.47,
+    "change24h": 3.75073,
+    "change7d": -13.4308,
+    "change30d": -31.8249,
+    "marketCapUsd": 36498848384,
+    "fdvUsd": 39269651054,
+    "volume24h": 4258851249,
+    "circulatingSupply": 593756583.7003516,
+    "totalSupply": 638831494.2798244,
     "marketCapRank": 7,
     "athUsd": 293.31,
-    "athChangePct": -78.96679,
-    "lastUpdated": "2026-12-07T02:27:53.000Z"
+    "athChangePct": -79.04241,
+    "lastUpdated": "2026-12-07T03:23:50.000Z"
   },
   "chart": {
     "points": [
@@ -153,8 +153,8 @@
         61.148896471788454
       ],
       [
-        1796610480000,
-        61.62775754417836
+        1796613800000,
+        61.433373279060184
       ]
     ],
     "label": "30-day daily closes (Coingecko)"
@@ -165,37 +165,37 @@
         "name": "SOL / USDC",
         "dex": "orca",
         "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
-        "priceUsd": 61.7419199151,
-        "liquidityUsd": 14422445.4884,
-        "volume24h": 61477237.9197785,
-        "change24h": 4.42,
-        "txns24h": 83915,
-        "fdvUsd": 847750029.587927
+        "priceUsd": 61.6595897816,
+        "liquidityUsd": 14204178.27,
+        "volume24h": 62665913.3228398,
+        "change24h": 4.27,
+        "txns24h": 83367,
+        "fdvUsd": 846691531.255104
       },
       {
         "name": "SOL / USDC",
         "dex": "raydium-clmm",
         "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
-        "priceUsd": 61.7390011262,
-        "liquidityUsd": 4955898.7455,
-        "volume24h": 19777937.9750096,
-        "change24h": 4.42,
-        "txns24h": 66475,
-        "fdvUsd": 847709953.034108
+        "priceUsd": 61.351813642,
+        "liquidityUsd": 4945020.3808,
+        "volume24h": 19379520.7076957,
+        "change24h": 3.24,
+        "txns24h": 65282,
+        "fdvUsd": 842465238.932292
       },
       {
         "name": "SOL / USDC",
         "dex": "meteora",
         "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
-        "priceUsd": 61.8044424298,
-        "liquidityUsd": 3564642.4003,
-        "volume24h": 20612898.0763537,
-        "change24h": 4.23,
-        "txns24h": 19419,
-        "fdvUsd": 848608497.607057
+        "priceUsd": 61.4893575699,
+        "liquidityUsd": 3548198.0825,
+        "volume24h": 20923069.4418711,
+        "change24h": 3.6,
+        "txns24h": 19283,
+        "fdvUsd": 844353952.096635
       }
     ],
-    "totalLiquidityUsd": 22942986.6342
+    "totalLiquidityUsd": 22697396.7333
   },
   "holders": {
     "top": [
@@ -273,32 +273,32 @@
     {
       "symbol": "LINK",
       "name": "Chainlink",
-      "priceUsd": 7.63,
-      "marketCapUsd": 5849563940,
+      "priceUsd": 7.62,
+      "marketCapUsd": 5842195696,
       "capKind": "mcap",
-      "change24h": 3.40171,
-      "change7d": -17.0765,
-      "volume24h": 262610902
+      "change24h": 2.28949,
+      "change7d": -16.0259,
+      "volume24h": 245023894
     },
     {
-      "symbol": "WBTC",
-      "name": "Wrapped Bitcoin",
-      "priceUsd": 47003,
-      "marketCapUsd": 5522013615,
+      "symbol": "AAVE",
+      "name": "Aave",
+      "priceUsd": 86.94,
+      "marketCapUsd": 1342783368,
       "capKind": "mcap",
-      "change24h": 7.90814,
-      "change7d": -22.7315,
-      "volume24h": 324843431
+      "change24h": 10.18234,
+      "change7d": -4.1199,
+      "volume24h": 179719432
     },
     {
-      "symbol": "CBBTC",
-      "name": "Coinbase Wrapped BTC",
-      "priceUsd": 47000,
-      "marketCapUsd": 5014014748,
+      "symbol": "ENA",
+      "name": "Ethena",
+      "priceUsd": 0.091912,
+      "marketCapUsd": 1249433462,
       "capKind": "mcap",
-      "change24h": 7.51548,
-      "change7d": -22.65,
-      "volume24h": 549603485
+      "change24h": 2.79679,
+      "change7d": -7.1107,
+      "volume24h": 161920408
     }
   ]
 }
