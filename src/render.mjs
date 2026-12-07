@@ -156,8 +156,49 @@ function badge(source) {
   return `<span class="badge ${cls}">${SOURCE_LABEL[source] || source}</span>`;
 }
 
-function card(n, label, section, inner) {
-  return `<section class="card"><h2>${n}. ${escHtml(label)} ${badge(section.source)}</h2>${inner}</section>`;
+function card(n, label, section, inner, plain) {
+  const sub = plain ? `<p class="card-sub">${escHtml(plain)}</p>` : '';
+  return `<section class="card"><h2>${n}. ${escHtml(label)} ${badge(section.source)}</h2>${sub}${inner}</section>`;
+}
+
+// ---------- verdict-first summary (web UI only; CLI text is untouched) ----------
+
+function verdictCard(m) {
+  const risks = m.findings.filter((f) => f.level === 'risk').length;
+  const watches = m.findings.filter((f) => f.level === 'watch').length;
+  const level = risks ? 'risk' : watches ? 'watch' : 'ok';
+  const label = risks ? 'RISK' : watches ? 'WATCH' : 'OK';
+  // Plain-language one-liner derived from the findings levels — the same
+  // information as the verdict paragraph, in words a beginner can read.
+  const blurb = level === 'risk'
+    ? 'Be careful — the data shows real red flags. Read the details below before deciding anything.'
+    : level === 'watch'
+      ? 'Worth a closer look — a few things need attention, but no major red flags.'
+      : 'No major red flags in the data checked.';
+  const findings = m.findings.map((f) => `<li class="${f.level}"><b>[${f.level.toUpperCase()}]</b> ${escHtml(f.text)}</li>`).join('');
+  return `<section class="card verdict verdict-${level}" aria-label="Verdict: ${label}">
+    <p class="verdict-kicker">Verdict — read this first, details below</p>
+    <div class="verdict-top"><span class="verdict-chip verdict-chip-${level}">${label}</span><p class="verdict-blurb">${blurb}</p></div>
+    <p class="verdict-text">${escHtml(m.verdict)}</p>
+    ${findings ? `<ul class="findings">${findings}</ul>` : ''}
+  </section>`;
+}
+
+function keyStats(m) {
+  const s = m.sections.snapshot.data;
+  const liq = m.sections.liquidity.data;
+  const hol = m.sections.holders.data;
+  const tile = (label, value, cls) => `<div class="stat"><span>${escHtml(label)}</span><b class="${cls || ''}">${value}</b></div>`;
+  const changeCls = s && s.change24h != null ? (s.change24h >= 0 ? 'good' : 'bad') : '';
+  const holderCls = hol && hol.top10SharePct != null
+    ? (hol.top10SharePct > 50 ? 'bad' : hol.top10SharePct > 30 ? 'warn-text' : 'good') : '';
+  return `<div class="stats" aria-label="Key numbers at a glance">
+    ${tile('Price', s ? escHtml(fmtUSD(s.priceUsd)) : 'n/a')}
+    ${tile('24h change', s && s.change24h != null ? escHtml(fmtChange(s.change24h)) : 'n/a', changeCls)}
+    ${tile('Market cap', s ? escHtml(fmtUSD(s.marketCapUsd)) : 'n/a')}
+    ${tile('Total liquidity', liq ? escHtml(fmtUSD(liq.totalLiquidityUsd)) : 'n/a')}
+    ${tile('Top-10 holders', hol && hol.top10SharePct != null ? escHtml(hol.top10SharePct.toFixed(1)) + '%' : 'n/a', holderCls)}
+  </div>`;
 }
 
 function kv(k, v) {
@@ -192,7 +233,7 @@ function htmlLiquidity(m) {
   if (!l?.pools?.length) return '<p class="muted">No pool data available.</p>';
   const rows = l.pools.map((p) => `<tr><td>${escHtml(p.name)}</td><td>${escHtml(p.dex)}</td><td class="num">${escHtml(fmtUSD(p.liquidityUsd))}</td><td class="num">${escHtml(fmtUSD(p.volume24h))}</td><td class="num">${escHtml(fmtChange(p.change24h))}</td><td class="num">${p.txns24h != null ? escHtml(fmtInt(p.txns24h)) : 'n/a'}</td></tr>`).join('');
   return `<p>Total liquidity (top ${l.pools.length} pools): <b>${escHtml(fmtUSD(l.totalLiquidityUsd))}</b></p>
-  <table><thead><tr><th>Pool</th><th>DEX</th><th class="num">Liquidity</th><th class="num">Vol 24h</th><th class="num">24h</th><th class="num">Txns 24h</th></tr></thead><tbody>${rows}</tbody></table>`;
+  <div class="tablewrap"><table><thead><tr><th>Pool</th><th>DEX</th><th class="num">Liquidity</th><th class="num">Vol 24h</th><th class="num">24h</th><th class="num">Txns 24h</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function htmlHolders(m) {
@@ -204,7 +245,7 @@ function htmlHolders(m) {
     return `<tr><td>${who}</td><td class="num">${r.sharePct != null ? escHtml(r.sharePct.toFixed(2)) + '%' : escHtml(fmtInt(r.amount))}</td></tr>`;
   }).join('');
   return `${note}${h.top10SharePct != null ? `<p>Top 10 holders: <b>${escHtml(h.top10SharePct.toFixed(1))}%</b> of supply</p>` : ''}
-  <table><thead><tr><th>Holder</th><th class="num">Share</th></tr></thead><tbody>${rows}</tbody></table>`;
+  <div class="tablewrap"><table><thead><tr><th>Holder</th><th class="num">Share</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function htmlSecurity(m) {
@@ -219,25 +260,27 @@ function htmlComparables(m) {
   const c = m.sections.comparables.data;
   if (!c?.length) return '<p class="muted">No comparables available.</p>';
   const rows = c.map((r) => `<tr><td><b>${escHtml(r.symbol)}</b> ${escHtml(r.name)}</td><td class="num">${escHtml(fmtUSD(r.priceUsd))}</td><td class="num">${escHtml(fmtUSD(r.marketCapUsd))}</td><td class="num">${escHtml(fmtChange(r.change24h))}</td><td class="num">${escHtml(fmtUSD(r.volume24h))}</td></tr>`).join('');
-  return `<table><thead><tr><th>Token</th><th class="num">Price</th><th class="num">Mcap / FDV</th><th class="num">24h</th><th class="num">Vol 24h</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<div class="tablewrap"><table><thead><tr><th>Token</th><th class="num">Price</th><th class="num">Mcap / FDV</th><th class="num">24h</th><th class="num">Vol 24h</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 export function renderHtml(m) {
   const r = m.resolved;
-  const findings = m.findings.map((f) => `<li class="${f.level}"><b>[${f.level.toUpperCase()}]</b> ${escHtml(f.text)}</li>`).join('');
+  // Verdict first: the answer in 5 seconds, then the evidence.
+  // Section numbers stay 1–6 so the memo matches the CLI and the README.
   return `<div class="memo">
   <header>
-    <h1>Sourced Memo — ${escHtml(r.name)} (${escHtml(r.symbol)})</h1>
+    <h1>${escHtml(r.name)} (${escHtml(r.symbol)})</h1>
     <p class="muted">Input: <code>${escHtml(m.input)}</code> · Mode: <b>${escHtml(m.mode.toUpperCase())}</b> · Generated: ${escHtml(fmtDateTime(m.generatedAt))}</p>
     ${r.address ? `<p class="muted">Solana address: <code>${escHtml(r.address)}</code>${r.coingeckoId ? ` · Coingecko: <code>${escHtml(r.coingeckoId)}</code>` : ''}</p>` : ''}
   </header>
-  ${card(1, 'Identity & price snapshot', m.sections.snapshot, htmlSnapshot(m))}
-  ${card(2, 'Price history (30 days)', m.sections.chart, htmlChart(m))}
-  ${card(3, 'Liquidity — top pools', m.sections.liquidity, htmlLiquidity(m))}
-  ${card(4, 'Holder concentration', m.sections.holders, htmlHolders(m))}
-  ${card(5, 'Security flags', m.sections.security, htmlSecurity(m))}
-  ${card(6, 'Comparables', m.sections.comparables, htmlComparables(m))}
-  <section class="card verdict"><h2>7. Verdict</h2><p>${escHtml(m.verdict)}</p>${findings ? `<ul>${findings}</ul>` : ''}</section>
+  ${verdictCard(m)}
+  ${keyStats(m)}
+  ${card(1, 'Identity & price snapshot', m.sections.snapshot, htmlSnapshot(m), 'What it is, what it costs, and how big it is.')}
+  ${card(2, 'Price history (30 days)', m.sections.chart, htmlChart(m), 'How the price moved over the last month.')}
+  ${card(3, 'Liquidity — top pools', m.sections.liquidity, htmlLiquidity(m), 'Where you can actually trade it, and how easy that is.')}
+  ${card(4, 'Holder concentration', m.sections.holders, htmlHolders(m), 'Who owns most of it — a few big wallets is a risk.')}
+  ${card(5, 'Security flags', m.sections.security, htmlSecurity(m), 'Can the creator mint more tokens, or freeze your holdings?')}
+  ${card(6, 'Comparables', m.sections.comparables, htmlComparables(m), 'Similar tokens, side by side, for a sense of scale.')}
   <footer><p class="muted">Sources: ${escHtml(m.sourcesUsed.join(' · '))}<br>Every number above is traceable to its source. Missing data is stated, never invented. Not financial advice.</p></footer>
 </div>`;
 }
