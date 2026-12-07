@@ -6,7 +6,7 @@
     "jupiter-exchange-solana",
     "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
   ],
-  "recordedAt": "2026-12-07T02:30:06.624Z",
+  "recordedAt": "2026-12-07T03:25:14.787Z",
   "note": "Recorded live snapshot for offline demo mode. Holder distribution recorded live from the Coingecko API (top_holders endpoint) on 2026-12-07.",
   "resolved": {
     "name": "Jupiter",
@@ -17,19 +17,19 @@
   "snapshot": {
     "name": "Jupiter",
     "symbol": "JUP",
-    "priceUsd": 0.212054,
-    "change24h": 10.2361,
-    "change7d": -14.8791,
-    "change30d": -13.6138,
-    "marketCapUsd": 703919060,
-    "fdvUsd": 1455074775,
-    "volume24h": 52868048,
+    "priceUsd": 0.212448,
+    "change24h": 10.15224,
+    "change7d": -13.1677,
+    "change30d": -12.023,
+    "marketCapUsd": 705139364,
+    "fdvUsd": 1457597273,
+    "volume24h": 54370688,
     "circulatingSupply": 3319369204.37,
     "totalSupply": 6861485465.19177,
     "marketCapRank": 80,
     "athUsd": 2,
-    "athChangePct": -89.39739,
-    "lastUpdated": "2026-12-07T02:28:56.000Z"
+    "athChangePct": -89.37767,
+    "lastUpdated": "2026-12-07T03:24:56.000Z"
   },
   "chart": {
     "points": [
@@ -154,8 +154,8 @@
         0.21128100085576643
       ],
       [
-        1796610500000,
-        0.2119666630660685
+        1796613840000,
+        0.21244809013800928
       ]
     ],
     "label": "30-day daily closes (Coingecko)"
@@ -166,37 +166,37 @@
         "name": "JUP / SOL",
         "dex": "meteora",
         "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
-        "priceUsd": 0.2131299208,
-        "liquidityUsd": 1448762.0385,
-        "volume24h": 1820219.78420232,
-        "change24h": 10.12,
-        "txns24h": 2179,
-        "fdvUsd": 1462387835.17941
+        "priceUsd": 0.2120510047,
+        "liquidityUsd": 1441519.1891,
+        "volume24h": 1809445.07144954,
+        "change24h": 10.6,
+        "txns24h": 2162,
+        "fdvUsd": 1454984868.13519
       },
       {
         "name": "JUP / SOL",
         "dex": "orca",
         "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
-        "priceUsd": 0.212407004,
-        "liquidityUsd": 427275.4067,
-        "volume24h": 2374841.10821352,
-        "change24h": 10.32,
-        "txns24h": 21465,
-        "fdvUsd": 1457427552.12671
+        "priceUsd": 0.2127049999,
+        "liquidityUsd": 425436.7461,
+        "volume24h": 2406195.68345448,
+        "change24h": 9.85,
+        "txns24h": 21377,
+        "fdvUsd": 1459472246.63726
       },
       {
         "name": "JUP / USDC",
         "dex": "zerofi",
         "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
-        "priceUsd": 0.2127664715,
-        "liquidityUsd": 67874.7142,
-        "volume24h": 959230.96522706,
-        "change24h": 10.03,
-        "txns24h": 8867,
-        "fdvUsd": 1459894033.12182
+        "priceUsd": 0.2117582808,
+        "liquidityUsd": 67758.7825,
+        "volume24h": 1028781.73309426,
+        "change24h": 9.66,
+        "txns24h": 9269,
+        "fdvUsd": 1452976347.37555
       }
     ],
-    "totalLiquidityUsd": 1943912.1594
+    "totalLiquidityUsd": 1934714.7177000002
   },
   "holders": {
     "top": [
@@ -274,32 +274,32 @@
     {
       "symbol": "JITOSOL",
       "name": "Jito Staked SOL",
-      "priceUsd": 81.03,
-      "marketCapUsd": 617470012,
+      "priceUsd": 80.73,
+      "marketCapUsd": 615378571,
       "capKind": "mcap",
-      "change24h": 4.5566,
-      "change7d": -14.6448,
-      "volume24h": 18004056
+      "change24h": 3.71726,
+      "change7d": -13.3173,
+      "volume24h": 18056117
     },
     {
       "symbol": "RENDER",
       "name": "Render",
-      "priceUsd": 1.064,
-      "marketCapUsd": 592171037,
+      "priceUsd": 1.068,
+      "marketCapUsd": 594811778,
       "capKind": "mcap",
-      "change24h": 5.02197,
-      "change7d": -18.6931,
-      "volume24h": 33968038
+      "change24h": 4.33215,
+      "change7d": -18.0668,
+      "volume24h": 33861738
     },
     {
       "symbol": "PUMP",
       "name": "Pump.fun",
-      "priceUsd": 0.00239709,
-      "marketCapUsd": 840537471,
+      "priceUsd": 0.00239977,
+      "marketCapUsd": 841344374,
       "capKind": "mcap",
-      "change24h": 8.71372,
-      "change7d": -11.0903,
-      "volume24h": 83705201
+      "change24h": 7.36521,
+      "change7d": -9.629,
+      "volume24h": 82492907
     }
   ]
 }
