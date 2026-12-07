@@ -9,6 +9,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildMemo, makeClients } from './src/memo.mjs';
 import { renderHtml } from './src/render.mjs';
+import { loadDotEnv } from './src/dotenv.mjs';
+
+// A `.env` in the repo root is read (shell env always wins); without it the
+// key may come from the environment. Must run before makeClients.
+await loadDotEnv();
 
 const PORT = Number(process.env.PORT || 3000);
 const root = path.dirname(fileURLToPath(import.meta.url));
