@@ -129,10 +129,6 @@ export class CoingeckoClient {
   }
 
   // ---- Onchain (needs an API key) ----
-  onchainToken(address) {
-    return this.get(`/onchain/networks/solana/tokens/${address}`);
-  }
-
   onchainPools(address) {
     return this.get(`/onchain/networks/solana/tokens/${address}/pools`, { page: 1 });
   }
